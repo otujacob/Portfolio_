@@ -541,6 +541,63 @@ section[id] { box-shadow: 0 0 0 100vmax var(--navy); clip-path: inset(0 -100vmax
 .cert-group summary::after { content: '+'; margin-left: auto; font-size: 1.3rem; color: var(--coral); }
 .cert-group[open] summary::after { content: '−'; }
 .cert-group .cert-grid { padding: 0 16px 16px; }
+/* Independent case-study section: existing palette, serif headings and chapter spacing */
+#case-studies { padding-top:76px; }
+.featured-title { margin-bottom:18px; }
+.featured-title span { color:var(--gold); }
+.featured-intro { max-width:780px; font-size:1rem; margin:0 0 30px; color:var(--muted); }
+.flagship-card { display:grid;grid-template-columns:1fr 1.05fr;background:#14213d;color:#fff;border-radius:16px;overflow:hidden;box-shadow:0 16px 42px #14213d24; }
+.flagship-copy { padding:35px;display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0; }
+.project-kicker { font-family:'DM Mono',monospace;letter-spacing:.055em;font-size:.75rem;font-weight:500;color:var(--gold);text-transform:uppercase;line-height:1.45; }
+.flagship-copy .project-kicker {color:#b3e1d6;}
+.flagship-copy h3 {font-family:'Playfair Display',serif;font-size:clamp(2.45rem,4vw,3.15rem);line-height:1.1;color:white;}
+.flagship-copy .flagship-subtitle {font-size:1.25rem;font-weight:600;line-height:1.35;color:#fff;}
+.flagship-copy p {font-size:.98rem;line-height:1.65;color:#d8e1e9;}
+.feature-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.feature-tags span{display:inline-block;border:1px solid #d4e3df;border-radius:999px;padding:4px 10px;font-size:.75rem;line-height:1.4;color:#17635d;background:#f2f9f6;font-weight:500;}
+.flagship-copy .feature-tags span{border-color:#486279;color:#d6ecf0;background:#243a54;}
+.flagship-actions{display:flex;align-items:center;flex-wrap:wrap;gap:13px;margin-top:6px;}
+.flagship-actions .btn-primary{background:#f7fbfa;color:var(--gold2);box-shadow:none;text-transform:none;font-size:.9rem;letter-spacing:0;padding:12px 18px;}
+.flagship-actions .btn-primary:hover{background:#dcefe9;}
+.flagship-textlink{font-size:.88rem;color:#d5eae6;font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+.flagship-copy .feature-fine,.flagship-evidence .feature-fine{font-size:.8rem;line-height:1.55;color:#c5d4e1;margin:0;}
+.flagship-evidence{padding:28px;background:#203850;display:flex;flex-direction:column;justify-content:center;gap:13px;min-width:0;}
+.flagship-panel-title,.visual-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.flagship-panel-title strong {font-size:.97rem;}
+.flagship-panel-title span{font-size:.72rem;color:#bccee0;text-align:right;}
+.feature-flow{display:flex;flex-direction:column;gap:8px;}
+.feature-flow>div{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;border:1px solid #55728a;border-radius:8px;background:#294359;gap:8px;}
+.feature-flow span{font-size:.92rem;font-weight:600;color:#fff;}
+.feature-flow small{font-size:.78rem;color:#c4d9e7;text-align:right;}
+.feature-gate {display:flex;flex-direction:column;padding:10px 13px;border:1px solid #409b8d;border-radius:8px;background:#164d4a;color:#e6fbf5;gap:2px;}
+.feature-gate strong{font-size:.9rem;}.feature-gate span{font-size:.75rem;color:#d1eee6;}
+.feature-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+.feature-metrics>div {min-width:0;background:#f4f9f8;color:#14213d;border-radius:8px;padding:10px 9px;line-height:1.35;}
+.feature-metrics strong{display:block;color:#0b5a54;font-family:'DM Sans',sans-serif;font-size:clamp(1.08rem,1.8vw,1.55rem);font-weight:700;letter-spacing:-.045em;white-space:nowrap;}
+.feature-metrics span{display:block;margin-top:4px;font-size:.71rem;color:#415568;}
+.featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px;}
+.independent-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 22px #14213d0a;}
+.independent-visual{padding:22px;min-height:185px;display:flex;flex-direction:column;gap:12px;}
+.rail-visual{background:#e8eff5;}.open-visual{background:#e6f3eb;}
+.visual-heading strong{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--white);}
+.visual-heading span{color:#51677a;font-size:.73rem;text-align:right;}
+.mini-steps{display:grid;grid-template-columns:minmax(0,1fr) 9px minmax(0,1fr) 9px minmax(0,1fr);gap:4px;align-items:center;}
+.mini-steps>div{border:1px solid #c7d9de;border-radius:8px;background:#fff;padding:10px 8px;font-weight:600;line-height:1.35;font-size:.78rem;color:var(--white);min-height:74px;display:flex;flex-direction:column;justify-content:center;gap:4px;}
+.mini-steps small{display:block;font-size:.7rem;font-weight:400;color:var(--muted);line-height:1.35;}
+.mini-steps i{height:1px;background:#78958e;}
+.visual-foot{display:flex;flex-wrap:wrap;gap:6px;}
+.visual-foot span{background:#ffffffb3;border:1px solid #d0dfda;padding:3px 9px;color:#245a52;border-radius:999px;font-size:.72rem;font-weight:600;}
+.independent-copy{padding:26px;display:flex;flex-direction:column;gap:10px;flex:1;}
+.independent-copy h3{font-family:'Playfair Display',serif;font-size:1.72rem;line-height:1.15;color:var(--white);margin-top:5px;}
+.independent-copy .independent-sub{font-weight:600;color:var(--gold2);line-height:1.4;}
+.independent-copy p{font-size:.95rem;color:var(--muted);line-height:1.6;}
+.independent-copy .project-links{margin-top:auto;padding-top:8px;}
+.independent-copy .case-status{font-size:.8rem;margin-top:2px;color:#526470;}
+@media(min-width:1101px){nav .nav-links{gap:clamp(14px,2vw,26px)}}
+@media(max-width:900px){.flagship-card{grid-template-columns:1fr}.flagship-copy{padding:27px}.flagship-evidence{padding:24px}.feature-metrics strong{font-size:1.45rem}.featured-grid{grid-template-columns:1fr}#case-studies{padding-top:52px}}
+@media(max-width:500px){.flagship-copy,.flagship-evidence{padding:21px}.feature-metrics{grid-template-columns:1fr;gap:5px}.feature-metrics>div{display:flex;align-items:center;gap:10px}.feature-metrics span{margin:0;font-size:.8rem}.feature-metrics strong{min-width:74px;font-size:1.2rem}.independent-copy,.independent-visual{padding:19px}.mini-steps{grid-template-columns:1fr;gap:5px}.mini-steps i{display:none}.mini-steps>div{min-height:0}.flagship-panel-title{align-items:start}.feature-flow>div{align-items:start}.feature-flow small{max-width:48%}}
+@media(prefers-reduced-motion:reduce){.flagship-actions .btn-primary:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -553,6 +610,7 @@ section[id] { box-shadow: 0 0 0 100vmax var(--navy); clip-path: inset(0 -100vmax
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links" id="nav-links">
+    <li><a href="#case-studies">Case studies</a></li>
     <li><a href="#story">About</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#research">Research</a></li>
@@ -576,7 +634,8 @@ section[id] { box-shadow: 0 0 0 100vmax var(--navy); clip-path: inset(0 -100vmax
       I've spent 6 years building the ways people bank and pay: on their phones, at the till and online. With an MSc in Data Science, earned with Distinction, I'm now building financial products that are smarter and easier to trust.
     </p>
     <div class="hero-ctas">
-      <a href="#story" class="btn-primary">Read My Story</a>
+      <a href="#case-studies" class="btn-primary">Explore my case studies</a>
+      <a href="#story" class="btn-outline">Read My Story</a>
       <a href="tel:+447827210946" class="btn-outline">Contact Me</a>
     </div>
   </div>
@@ -595,6 +654,66 @@ section[id] { box-shadow: 0 0 0 100vmax var(--navy); clip-path: inset(0 -100vmax
     </div>
   </div>
 </div>
+
+<!-- NEW: INDEPENDENT PRODUCT CASE STUDIES -->
+<section id="case-studies">
+  <div class="section-label">Independent product work</div>
+  <h2 class="section-title featured-title">Product decisions, <span>from discovery to validation.</span></h2>
+  <p class="featured-intro">Three end-to-end product case studies: responsible AI, payment operations and UK open banking. Independent pre-pilot or offline projects, with synthetic evidence and proposed commercial models rather than live client outcomes.</p>
+
+  <article class="flagship-card">
+    <div class="flagship-copy">
+      <span class="project-kicker">Flagship project · AI product management</span>
+      <h3>Assay</h3>
+      <p class="flagship-subtitle">Explainable AI fraud investigation &amp; model governance</p>
+      <p>Separate estimated fraud risk from the strength of evidence behind it. Support human investigation, explainable recommendations and governed model updates — without trusting a score alone.</p>
+      <div class="feature-tags"><span>AI / ML</span><span>Fraud &amp; payments</span><span>Human-in-the-loop</span></div>
+      <div class="flagship-actions"><a class="btn-primary" href="assay.html">Explore case study</a><a class="flagship-textlink" href="https://github.com/otujacob/Assay" target="_blank" rel="noopener">GitHub repository</a></div>
+      <p class="feature-fine">Existing pre-pilot application. Synthetic research; no automated real payment decisions.</p>
+    </div>
+    <div class="flagship-evidence" aria-label="Assay architecture and engineering evidence">
+      <div class="flagship-panel-title"><strong>Investigation architecture</strong><span>Source-derived overview</span></div>
+      <div class="feature-flow"><div><span>Fraud risk</span><small>Estimated risk</small></div><div><span>Evidence strength</span><small>Trust / abstention</small></div><div><span>Human review</span><small>Reasons and audit</small></div></div>
+      <div class="feature-gate"><strong>Governed model updates</strong><span>Shadow · validate · approve · canary · rollback</span></div>
+      <div class="feature-metrics"><div><strong>175/175</strong><span>Frontend tests independently passed</span></div><div><strong>24/24</strong><span>Targeted core checks passed</span></div><div><strong>46,327</strong><span>Stored synthetic evaluation cases</span></div></div>
+      <p class="feature-fine">Engineering checks and synthetic evaluation evidence, not fraud savings or customer results.</p>
+    </div>
+  </article>
+
+  <div class="featured-grid">
+    <article class="independent-card">
+      <div class="independent-visual rail-visual">
+        <div class="visual-heading"><strong>RailSense</strong><span>Operations workflow</span></div>
+        <div class="mini-steps"><div>Provider health<small>Scoped evidence</small></div><i></i><div>Intent state<small>Known / unknown</small></div><i></i><div>Safe disposition<small>Recorded reason</small></div></div>
+        <div class="visual-foot"><span>18/18 scripted correct</span><span>Routing lab locked</span></div>
+      </div>
+      <div class="independent-copy">
+        <span class="project-kicker">Payments · B2B SaaS · Offline prototype</span>
+        <h3>RailSense</h3><p class="independent-sub">Intelligent Payment Orchestration</p>
+        <p>Operations-first payment exception management for multi-provider UK merchants. Understand service disruptions, reconcile ambiguous payment states and recommend safe review actions.</p>
+        <div class="feature-tags"><span>Payment APIs</span><span>Exception management</span><span>Product analytics</span></div>
+        <div class="project-links"><a href="payments.html">Case study</a><a href="evidence/railsense/RailSense_Stage4_Prototype.html">Interactive prototype</a></div>
+        <p class="case-status">18 matched scripted scenarios; no real payment execution or observed operator timing.</p>
+      </div>
+    </article>
+    <article class="independent-card">
+      <div class="independent-visual open-visual">
+        <div class="visual-heading"><strong>OpenBank Connect</strong><span>Payment journey</span></div>
+        <div class="mini-steps"><div>Payment choice<small>Optional bank method</small></div><i></i><div>Bank journey<small>Mock consent</small></div><i></i><div>Receipt match<small>Evidence-led status</small></div></div>
+        <div class="visual-foot"><span>54/54 outcome assertions</span><span>Synthetic only</span></div>
+      </div>
+      <div class="independent-copy">
+        <span class="project-kicker">Open banking · B2B2C · Offline prototype</span>
+        <h3>OpenBank Connect</h3><p class="independent-sub">UK Pay by Bank &amp; Receipt Confirmation</p>
+        <p>An optional one-off bank payment journey for adult-training merchants, using trusted receipt evidence before confirming an enrolment as paid.</p>
+        <div class="feature-tags"><span>Open banking</span><span>Customer journeys</span><span>API &amp; state design</span></div>
+        <div class="project-links"><a href="openbank.html">Case study</a><a href="evidence/openbank/OpenBank_Connect_Prototype.html">Interactive prototype</a></div>
+        <p class="case-status">18 synthetic scenarios; no bank integration, adoption or commercial traction.</p>
+      </div>
+    </article>
+  </div>
+</section>
+<div class="section-divider"></div>
 
 <!-- ABOUT -->
 <section id="story">

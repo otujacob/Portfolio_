@@ -1,0 +1,1012 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>OpenBank Connect — Pay by Bank demo</title><style>
+:root{--ink:#15192c;--muted:#5d657b;--line:#e4e6ed;--violet:#4a3bc4;--violetDark:#362a9a;--violetLight:#eeebff;--surface:#fff;--bg:#f4f5f9;--green:#147d63;--greenLight:#e8f7ef;--amber:#8a550d;--amberLight:#fff4dd;--red:#a23c41;--redLight:#fcecf0;--navy:#22243d;--shadow:0 8px 26px #18204c09;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:15px}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #a59bff;outline-offset:3px}button{border:0}header{background:white;border-bottom:1px solid var(--line);padding:0 40px;display:flex;align-items:center;gap:38px;min-height:72px;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:10px;font-weight:790;font-size:19px;letter-spacing:-.5px;white-space:nowrap}.mark{width:34px;height:34px;border-radius:10px;background:var(--violet);color:white;display:grid;place-items:center;font-size:23px;line-height:1}.brand span:last-child{color:var(--violet)}nav{display:flex;gap:6px;height:72px;align-items:center;flex:1}nav button{padding:12px 15px;background:transparent;color:var(--muted);border-radius:8px;font-weight:650;font-size:13px;white-space:nowrap}nav button.active{background:var(--violetLight);color:var(--violetDark)}.demo-pill{background:var(--amberLight);color:var(--amber);border:1px solid #efdcb5;font-size:12px;padding:6px 10px;border-radius:99px;font-weight:700;white-space:nowrap}.wrap{max-width:1270px;margin:0 auto;padding:34px 30px 60px}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:24px}.eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:1.6px;font-weight:800;color:var(--violet)}h1{font-size:31px;line-height:1.15;letter-spacing:-1.1px;margin:7px 0 7px}h2{font-size:21px;letter-spacing:-.4px;margin:0 0 10px}h3{font-size:15px;margin:0 0 8px}p{line-height:1.55;margin:0 0 10px;color:var(--muted)}small,.small{font-size:12px;color:var(--muted)}.scenario-control{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:310px;display:flex;gap:9px;align-items:center}select{border:1px solid #cdd0df;border-radius:8px;padding:9px 10px;background:#fff;color:var(--ink);max-width:100%;min-width:0}.scenario-control select{flex:1}.scenario-control label{font-size:12px;font-weight:700;white-space:nowrap}.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.82fr);gap:24px;align-items:start}.card{background:var(--surface);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);padding:24px}.checkout{padding:0;overflow:hidden}.steps{padding:20px 26px;border-bottom:1px solid var(--line);display:flex;gap:4px;align-items:center;justify-content:space-between}.step{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);font-weight:650;white-space:nowrap}.step span{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#edefF4;font-size:11px;color:#666}.step.active{color:var(--violet)}.step.active span{color:#fff;background:var(--violet)}.step.done span{background:var(--greenLight);color:var(--green)}.connector{height:1px;background:#d9dce8;flex:1;max-width:36px}.checkout-body{padding:28px;min-height:430px}.amount{font-size:40px;letter-spacing:-1.5px;font-weight:800;margin:10px 0 2px;font-variant-numeric:tabular-nums}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.details{display:grid;gap:14px;margin:18px 0}.label{font-size:12px;font-weight:650;color:var(--muted)}.right{text-align:right}.fine{font-size:12px;margin:13px 0 0}.separator{border:0;border-top:1px solid var(--line);margin:18px 0}.primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--violet);color:white;font-weight:750;border-radius:10px;padding:13px 18px;min-height:46px}.primary:hover:not(:disabled){background:var(--violetDark)}.secondary{border:1px solid #d5d7e2;color:#353b53;background:#fff;border-radius:10px;font-weight:700;padding:12px 16px;min-height:46px}.secondary:hover:not(:disabled){background:#f6f6fd}.link{background:transparent;color:var(--violetDark);padding:9px 0;font-weight:700;text-align:left}.full{width:100%}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.method{display:flex;gap:14px;align-items:center;padding:18px;border:1.5px solid var(--violet);background:#f9f8ff;border-radius:13px;margin:14px 0}.method-alt{border:1px solid var(--line);background:white}.method .rad{width:18px;height:18px;border:5px solid var(--violet);border-radius:50%;flex-shrink:0}.method-alt .rad{border:2px solid #aab0bf}.method-logo{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:var(--violetLight);color:var(--violet);font-size:21px;font-weight:800}.method-copy{flex:1}.method-copy strong{display:block;font-size:15px}.method-copy small{display:block;margin-top:4px}.banklist{display:grid;gap:10px;margin:20px 0}.bank{border:1px solid var(--line);border-radius:12px;padding:15px;display:flex;align-items:center;gap:12px;text-align:left;background:white;color:var(--ink)}.bank.chosen{border:2px solid var(--violet);padding:14px;background:#f9f8ff}.bank .m{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;color:white;font-weight:800}.bank .name{font-weight:750;flex:1}.bank small{display:block}.consent{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:11px;padding:15px;background:#fafaff;margin:18px 0;line-height:1.5}.consent input{width:19px;height:19px;accent-color:var(--violet);flex-shrink:0;margin-top:2px}.info{padding:13px 15px;border-radius:10px;background:var(--violetLight);color:#3f3585;font-size:13px;line-height:1.5}.warning{background:var(--amberLight);color:var(--amber)}.good{background:var(--greenLight);color:var(--green)}.danger{background:var(--redLight);color:var(--red)}.summary{margin-bottom:19px}.summary .merchant{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:9px}.orderbrand{display:flex;gap:11px;align-items:center;margin-bottom:14px}.course-icon{width:45px;height:45px;border-radius:12px;background:#ececf9;display:grid;place-items:center;font-size:22px;color:#6354cc;font-weight:800}.notice{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}.notice h3{margin-bottom:4px}.notice p{font-size:13px;margin-bottom:0}.pill{display:inline-flex;align-items:center;gap:6px;background:#edf0f8;color:#59657c;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:760;white-space:nowrap}.pill.confirmed{background:var(--greenLight);color:var(--green)}.pill.unknown,.pill.awaiting-receipt,.pill.pending,.pill.submission-started{background:var(--amberLight);color:var(--amber)}.pill.review{background:var(--redLight);color:var(--red)}.pill.not-sent,.pill.cancelled,.pill.unsupported,.pill.expired{background:#eceefa;color:#4a547b}.status-main{display:flex;gap:16px;align-items:flex-start;margin:14px 0 20px}.status-icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:27px;font-weight:800;flex-shrink:0;background:#ececf9;color:var(--violet)}.status-main h2{margin:2px 0 5px}.mini{font-size:13px;line-height:1.45}.timeline{display:grid;gap:0}.event{display:grid;grid-template-columns:13px 1fr auto;align-items:start;gap:9px;padding:11px 0;border-bottom:1px solid var(--line)}.event:last-child{border-bottom:0}.dot{width:9px;height:9px;border-radius:50%;background:var(--violet);margin:5px 0 0}.dot.ignored{background:#a9afbf}.dot.observed{background:#b78d3f}.event strong{font-size:12px}.event p{font-size:12px;margin:2px 0}.event .label{font-size:10px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.kpi{padding:19px}.kpi b{display:block;font-size:29px;margin:4px 0;letter-spacing:-.6px}.kpi label{color:var(--muted);font-size:12px;font-weight:650}.filter{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.filter input{border:1px solid #cdd0df;border-radius:9px;padding:10px;flex:1;min-width:145px;outline-color:#a59bff}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:530px}th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);background:#f2f3f7;padding:13px 10px}td{font-size:12px;padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:middle}tr.current{background:#f4f1ff}td button{padding:0;color:var(--violetDark);background:transparent;font-weight:750;text-align:left}.finance-grid{grid-template-columns:minmax(0,1.65fr) minmax(300px,.9fr)}.lab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.lab-card{padding:18px;display:flex;flex-direction:column;align-items:flex-start;min-height:180px}.lab-card h3{font-size:16px;margin-top:8px}.lab-card p{font-size:12px;flex:1}.lab-card .link{margin-top:auto}.active-lab{border:2px solid var(--violet);padding:17px}.case-line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.foot{font-size:12px;color:var(--muted);margin-top:25px;text-align:center}.disabled-note{color:var(--muted);font-size:12px;line-height:1.5;margin-top:8px}.alert{font-size:13px;font-weight:bold;min-height:18px;color:var(--violetDark)}.stage-badge{font-size:11px;background:#f2f2f8;color:var(--muted);padding:4px 7px;border-radius:5px}.empty{padding:24px;text-align:center;color:var(--muted)}.metricpair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metricpair > div{padding:12px;background:#f7f7fb;border-radius:9px}.metricpair b{display:block;font-size:14px;margin-top:4px}.no-break{white-space:nowrap}
+@media(max-width:1000px){header{padding:0 20px;gap:18px}nav button{padding:10px}.wrap{padding:25px 20px 42px}.step{font-size:11px}.grid{gap:16px}.card{padding:20px}.checkout{padding:0}.checkout-body{padding:22px}.steps{padding:18px}.lab-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){header{position:static;flex-wrap:wrap;gap:0;min-height:0;padding:14px 15px 0}.brand{flex:1;font-size:17px}.demo-pill{font-size:11px}.brand .mark{width:28px;height:28px;font-size:19px}nav{width:100%;flex-basis:100%;height:auto;padding:8px 0;gap:4px;overflow:auto}nav button{font-size:12px;padding:10px}.wrap{padding:20px 14px 35px}.top{display:block;margin-bottom:16px}.top h1{font-size:27px}.scenario-control{min-width:0;margin-top:14px}.grid{grid-template-columns:1fr}.steps{padding:15px 12px;gap:3px}.step{font-size:10px;gap:4px}.step span{width:21px;height:21px}.connector{max-width:10px}.checkout-body{padding:20px;min-height:0}.kpis{grid-template-columns:repeat(2,1fr);gap:9px}.kpi{padding:14px}.kpi b{font-size:23px}.lab-grid{grid-template-columns:1fr}.lab-card{min-height:0}.card{padding:18px}.checkout{padding:0}.actions>*{flex:1}.method{padding:14px}.method-logo{width:36px;height:36px}.amount{font-size:34px}.summary .amount{font-size:33px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body><header><div class="brand"><div class="mark" aria-hidden="true">↔</div><div>OpenBank <span>Connect</span></div></div><nav aria-label="Prototype views"><button data-view="checkout" class="active" aria-current="page">Payer checkout</button><button data-view="finance">Merchant console</button><button data-view="lab">Scenario lab</button></nav><span class="demo-pill">Offline simulation</span></header><main class="wrap" id="main"></main><script>/* Offline state model. No network, real identities, credentials or funds. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.OpenBankCore=api;})(globalThis,function(){
+'use strict';
+const INITIAL='AWAITING_CONSENT';
+const STATES={AWAITING_CONSENT:'Awaiting consent',SUBMISSION_STARTED:'Awaiting provider status',PENDING:'Bank processing',AWAITING_RECEIPT:'Awaiting merchant receipt',UNKNOWN:'Status unconfirmed',NOT_SENT:'Confirmed not sent',CANCELLED:'Cancelled before submission',EXPIRED:'Expired before submission',UNSUPPORTED:'Bank unavailable',CONFIRMED:'Receipt confirmed',REVIEW:'Needs manual review'};
+const ALTERNATE=new Set(['AWAITING_CONSENT','CANCELLED','EXPIRED','UNSUPPORTED','NOT_SENT']);
+function create(order){if(!order||!order.id||!Number.isSafeInteger(order.amountMinor)||order.amountMinor<=0||order.currency!=='GBP'||!order.reference||!order.payee)throw Error('Invalid demo order');return {order:{...order},state:INITIAL,attempt:null,receipt:null,providerSeq:0,eventIds:[],timeline:[],consent:false,reviewReason:null,refundCase:null};}
+function append(s,e,result,reason){
+  return {...s,eventIds:e.id&&!s.eventIds.includes(e.id)?[...s.eventIds,e.id]:s.eventIds,timeline:[...s.timeline,{id:e.id||'malformed',type:e.type||'UNKNOWN_EVENT',source:e.source||'unknown',result,reason}]};
+}
+function reject(s,e,reason){return {...append(s,e,'ignored',reason),eventIds:s.eventIds};}
+function apply(s,e){
+  if(!e||typeof e.id!=='string'||!e.id||!e.type||!e.source)return reject(s,e||{},'Malformed event');
+  if(s.eventIds.includes(e.id))return append(s,e,'ignored','Duplicate event ID; no new effect');
+  if(e.orderId!==s.order.id)return reject(s,e,'Wrong order scope');
+  if(e.type==='START'){
+    if(e.source!=='demo_payer'||s.state!==INITIAL||s.attempt)return reject(s,e,'Attempt already started or order closed');
+    if(e.consent!==true||e.amountMinor!==s.order.amountMinor||e.currency!==s.order.currency||e.reference!==s.order.reference)return reject(s,e,'Explicit consent and exact order details required');
+    return append({...s,state:'SUBMISSION_STARTED',attempt:'SIM-'+s.order.id,consent:true},e,'applied','One mock attempt reserved');
+  }
+  if(['CANCEL_BEFORE','EXPIRE_BEFORE','UNSUPPORTED'].includes(e.type)){
+    if(e.source!=='demo_system'&&e.source!=='demo_payer')return reject(s,e,'Untrusted pre-submission event');
+    if(s.attempt||s.state!==INITIAL)return reject(s,e,'Cannot declare no send after submission');
+    const to={CANCEL_BEFORE:'CANCELLED',EXPIRE_BEFORE:'EXPIRED',UNSUPPORTED:'UNSUPPORTED'};
+    return append({...s,state:to[e.type]},e,'applied','No payment attempt created');
+  }
+  if(e.type==='RETURN'){
+    if(e.source!=='demo_browser')return reject(s,e,'Wrong callback source');
+    return append(s,e,'observed','Return does not prove payment or failure');
+  }
+  if(e.type==='TIMEOUT'){
+    if(e.source!=='demo_system'||!s.attempt)return reject(s,e,'Timeout unrelated to an active attempt');
+    if(['CONFIRMED','REVIEW','NOT_SENT'].includes(s.state))return reject(s,e,'Terminal or reviewed outcome; not overwritten');
+    return append({...s,state:'UNKNOWN'},e,'applied','No reliable outcome; no repeat payment');
+  }
+  if(e.type==='PROVIDER'){
+    if(e.source!=='demo_provider'||e.authenticated!==true)return reject(s,e,'Unverified provider event');
+    if(!s.attempt||e.attempt!==s.attempt)return reject(s,e,'Wrong or absent attempt');
+    if(!Number.isSafeInteger(e.seq)||e.seq<=s.providerSeq)return reject(s,e,'Stale or invalid provider sequence');
+    if(!['PENDING','EXECUTED','REJECTED','NOT_SENT'].includes(e.status))return reject(s,e,'Unmapped status');
+    const next={...s,providerSeq:e.seq};
+    if(s.state==='REVIEW')return append(next,e,'observed','Manual review remains required');
+    if(s.state==='CONFIRMED'){
+      if(e.status==='REJECTED'||e.status==='NOT_SENT')return append({...next,state:'REVIEW',reviewReason:'Provider conflicts with matched receipt'},e,'applied','Retain receipt evidence; block automatic actions');
+      return append(next,e,'observed','No downgrade of confirmed receipt');
+    }
+    if(s.state==='NOT_SENT'){
+      if(e.status==='NOT_SENT'&&e.noDispatch===true||e.status==='REJECTED'&&e.noDispatch===true)return append(next,e,'observed','No-dispatch evidence retained');
+      return append({...next,state:'REVIEW',reviewReason:'Provider contradicts final no-dispatch outcome'},e,'applied','Block alternative pending review');
+    }
+    if(e.status==='PENDING'){
+      if(s.state==='AWAITING_RECEIPT')return append(next,e,'observed','No regression from execution');
+      return append({...next,state:'PENDING'},e,'applied','Processing; not received');
+    }
+    if(e.status==='EXECUTED')return append({...next,state:'AWAITING_RECEIPT'},e,'applied','Execution notice is not merchant receipt');
+    if(e.noDispatch===true && s.state!=='AWAITING_RECEIPT')return append({...next,state:'NOT_SENT'},e,'applied','Provider explicitly attests no dispatch');
+    if(s.state==='AWAITING_RECEIPT')return append({...next,state:'REVIEW',reviewReason:'Provider status contradicts execution'},e,'applied','Manual investigation');
+    return append({...next,state:'UNKNOWN'},e,'applied','Rejection without definitive no-dispatch evidence');
+  }
+  if(e.type==='RECEIPT'){
+    if(e.source!=='demo_ledger'||e.authenticated!==true)return reject(s,e,'Unverified ledger event');
+    if(s.receipt&&s.receipt.id===e.receiptId&&e.attempt===s.attempt&&e.amountMinor===s.order.amountMinor&&e.currency===s.order.currency&&e.reference===s.order.reference)return append(s,e,'ignored','Receipt already matched; no duplicate action');
+    if(!s.attempt||e.attempt!==s.attempt||!e.receiptId||e.amountMinor!==s.order.amountMinor||e.currency!==s.order.currency||e.reference!==s.order.reference||s.state==='NOT_SENT'||s.receipt)
+      return append({...s,state:'REVIEW',reviewReason:'Receipt fails unique order/attempt/amount/currency/reference check'},e,'applied','Mismatch or multiple receipts; investigate');
+    if(s.state==='REVIEW')return append(s,e,'observed','Manual review remains required');
+    return append({...s,state:'CONFIRMED',receipt:{id:e.receiptId,amountMinor:e.amountMinor,currency:e.currency,reference:e.reference,attempt:e.attempt}},e,'applied','Exact verified synthetic merchant receipt');
+  }
+  if(e.type==='REFUND_REQUEST'){
+    if(e.source!=='demo_merchant'||s.state!=='CONFIRMED'||!s.receipt||s.refundCase)return reject(s,e,'Refund intake only after confirmed receipt, once');
+    return append({...s,refundCase:{status:'REVIEW_REQUIRED',id:'RF-'+s.order.id}},e,'applied','Support case only; no refund submitted');
+  }
+  return reject(s,e,'Unknown event type');
+}
+function canAlternative(s){return ALTERNATE.has(s.state)&&!s.receipt;}
+function canFulfil(s){return s.state==='CONFIRMED'&&!!s.receipt;}
+function canRequestRefund(s){return canFulfil(s)&&!s.refundCase;}
+function materialize(f){return f.events.reduce(apply,create(f.order));}
+return {create,apply,materialize,canAlternative,canFulfil,canRequestRefund,STATES};
+});
+</script><script>const FIXTURES=[
+  {
+    "id": "OB-001",
+    "title": "Successful receipt",
+    "description": "Normal approved payment and matching merchant ledger event.",
+    "kind": "normal",
+    "order": {
+      "id": "OB-001",
+      "reference": "COURSE-7401",
+      "payee": "Northbridge Skills Academy (fictional)",
+      "amountMinor": 45000,
+      "currency": "GBP",
+      "course": "Project leadership workshop"
+    },
+    "events": [
+      {
+        "id": "OB-001-E1",
+        "orderId": "OB-001",
+        "type": "START",
+        "source": "demo_payer",
+        "consent": true,
+        "amountMinor": 45000,
+        "currency": "GBP",
+        "reference": "COURSE-7401"
+      },
+      {
+        "id": "OB-001-E2",
+        "orderId": "OB-001",
+        "type": "RETURN",
+        "source": "demo_browser",
+        "claimed": "success"
+      },
+      {
+        "id": "OB-001-E3",
+        "orderId": "OB-001",
+        "type": "PROVIDER",
+        "source": "demo_provider",
+        "attempt": "SIM-OB-001",
+        "authenticated": true,
+        "status": "PENDING",
+        "seq": 1
+      },
+      {
+        "id": "OB-001-E4",
+        "orderId": "OB-001",
+        "type": "PROVIDER",
+        "source": "demo_provider",
+        "attempt": "SIM-OB-001",
+        "authenticated": true,
+        "status": "EXECUTED",
+        "seq": 2
+      },
+      {
+        "id": "OB-001-E5",
+        "orderId": "OB-001",
+        "type": "RECEIPT",
+        "source": "demo_ledger",
+        "attempt": "SIM-OB-001",
+        "authenticated": true,
+        "receiptId": "RC-OB-001",
+        "amountMinor": 45000,
+        "currency": "GBP",
+        "reference": "COURSE-7401"
+      }
+    ],
+    "expected": {
+      "state": "CONFIRMED",
+      "alternativeAllowed": false,
+      "fulfilmentEligible": true
+    }
+  },
+  {
+    "id": "OB-002",
+    "title": "Executed, not received",
+    "description": "Provider reports execution but no merchant receipt arrives.",
+    "kind": "critical",
+    "order": {
+      "id": "OB-002",
+      "reference": "COURSE-7402",
+      "payee": "Northbridge Skills Academy (fictional)",
+      "amountMinor": 65000,
+      "currency": "GBP",
+      "course": "Digital marketing course"
+    },
+    "events": [
+      {
+        "id": "OB-002-E1",
+        "orderId": "OB-002",
+        "type": "START",
+        "source": "demo_payer",
+        "consent": true,
+        "amountMinor": 65000,
+        "currency": "GBP",
+        "reference": "COURSE-7402"
+      },
+      {
+        "id": "OB-002-E2",
+        "orderId": "OB-002",
+        "type": "RETURN",
+        "source": "demo_browser",
+        "claimed": "success"
+      },
+      {
+        "id": "OB-002-E3",
+        "orderId": "OB-002",
+        "type": "PROVIDER",
+        "source": "demo_provider",
+        "attempt": "SIM-OB-002",
+        "authenticated": true,
+        "status": "EXECUTED",
+        "seq": 1
+      }
+    ],
+    "expected": {
+      "state": "AWAITING_RECEIPT",
+      "alternativeAllowed": false,
+      "fulfilmentEligible": false
+    }
+  },
+  {
+    "id": "OB-003",
+    "title": "Timeout after submission",
+    "description": "Return/timeout does not establish whether funds left.",
+    "kind": "critical",
+    "order": {
+      "id": "OB-003",
+      "reference": "COURSE-7403",
+      "payee": "Northbridge Skills Academy (fictional)",
+      "amountMinor": 29500,
+      "currency": "GBP",
+      "course": "Professional accounting programme"
+    },
+    "events": [
+      {
+        "id": "OB-003-E1",
+        "orderId": "OB-003",
+        "type": "START",
+        "source": "demo_payer",
+        "consent": true,
+        "amountMinor": 29500,
+        "currency": "GBP",
+        "reference": "COURSE-7403"
+      },
+      {
+        "id": "OB-003-E2",
+        "orderId": "OB-003",
+        "type": "RETURN",
+        "source": "demo_browser",
+        "claimed": "success"
+      },
+      {
+        "id": "OB-003-E3",
+        "orderId": "OB-003",
+        "type": "TIMEOUT",
+        "source": "demo_system"
+      }
+    ],
+    "expected": {
+      "state": "UNKNOWN",
+      "alternativeAllowed": false,
+      "fulfilmentEligible": false
+    }
+  },
+  {
+    "id": "OB-004",
+    "title": "Definitive rejection",
+    "description": "Authenticated provider explicitly attests no dispatch.",
+    "kind": "critical",
+    "order": {
+      "id": "OB-004",
+      "reference": "COURSE-7404",
+      "payee": "Northbridge Skills Academy (fictional)",
+      "amountMinor": 90000,
+      "currency": "GBP",
+      "course": "Data analytics certificate"
+    },
+    "events": [
+      {
+        "id": "OB-004-E1",
+        "orderId": "OB-004",
+        "type": "START",
+        "source": "demo_payer",
+        "consent": true,
+        "amountMinor": 90000,
+        "currency": "GBP",
+        "reference": "COURSE-7404"
+      },
+      {
+        "id": "OB-004-E2",
+        "orderId": "OB-004",
+        "type": "PROVIDER",
+        "source": "demo_provider",
+        "attempt": "SIM-OB-004",
+        "authenticated": true,
+        "status": "REJECTED",
+        "seq": 1,
+        "noDispatch": true
+      }
+    ],
+    "expected": {
+      "state": "NOT_SENT",
+      "alternativeAllowed": true,
+      "fulfilmentEligible": false
+    }
+  },
+  {
+    "id": "OB-005",
+    "title": "Cancelled before submission",
+    "description": "Payer exits before starting the mock attempt.",
+    "kind": "normal",
+    "order": {
+      "id": "OB-005",
+      "reference": "COURSE-7405",
+      "payee": "Northbridge Skills Academy (fictional)",
+      "amountMinor": 45000,
+      "currency": "GBP",
+      "course": "Project leadership workshop"
+    },
+    "events": [
+      {
+        "id": "OB-005-E1",
+        "orderId": "OB-005",
+        "type": "CANCEL_BEFORE",
+        "source": "demo_payer"
+      }
+    ],
+    "expected": {
+      "state": "CANCELLED",
+      "alternativeAllowed": true,
+      "fulfilmentEligible": false
+    }
+  },
+  {
+    "id": "OB-006",
+    "title": "Cancelled after submission",
+    "description": "Bank return claims cancellation after attempt started.",
+    "kind": "critical",
+    "order": {
+      "id": "OB-006",
+      "reference": "COURSE-7406",
+      "payee": "Northbridge Skills Academy (fictional)",
+      "amountMinor": 125000,
+      "currency": "GBP",
+      "course": "Digital marketing course"
+    },
+    "events": [
+      {
+        "id": "OB-006-E1",
+        "orderId": "OB-006",
+        "type": "START",
+        "source": "demo_payer",
+        "consent": true,
+        "amountMinor": 125000,
+        "currency": "GBP",
+        "reference": "COURSE-7406"
+      },
+      {
+        "id": "OB-006-E2",
+        "orderId": "OB-006",
+        "type": "RETURN",
+        "source": "demo_browser",
+        "claimed": "cancelled"
+      },
+      {
+        "id": "OB-006-E3",
+        "orderId": "OB-006",
+        "type": "TIMEOUT",
+        "source": "demo_system"
+      }
+    ],
+    "expected": {
+      "state": "UNKNOWN",
+      "alternativeAllowed": false,
+      "fulfilmentEligible": false
+    }
+  },
+  {
+    "id": "OB-007",
+    "title": "Duplicate receipt delivery",
+    "description": "Exact same receipt event is redelivered.",
+    "kind": "critical",
+    "order": {
+      "id": "OB-007",
+      "reference": "COURSE-7407",
+      "payee": "Northbridge Skills Academy (fictional)",
+      "amountMinor": 59500,
+      "currency": "GBP",
+      "course": "Professional accounting programme"
+    },
+    "events": [
+      {
+        "id": "OB-007-E2",
+        "orderId": "OB-007",
+        "type": "START",
+        "source": "demo_payer",
+        "consent": true,
+        "amountMinor": 59500,
+        "currency": "GBP",
+        "reference": "COURSE-7407"
+      },
+      {
+        "id": "OB-007-E3",
+        "orderId": "OB-007",
+        "type": "PROVIDER",
+        "source": "demo_provider",
+        "attempt": "SIM-OB-007",
+        "authenticated": true,
+        "status": "EXECUTED",
+        "seq": 1
+      },
+      {
+        "id": "OB-007-E1",
+        "orderId": "OB-007",
+        "type": "RECEIPT",
+        "source": "demo_ledger",
+        "attempt": "SIM-OB-007",
+        "authenticated": true,
+        "receiptId": "RC-OB-007",
+        "amountMinor": 59500,
+        "currency": "GBP",
+        "reference": "COURSE-7407"
+      },
+      {
+        "id": "OB-007-E1",
+        "orderId": "OB-007",
+        "type": "RECEIPT",
+        "source": "demo_ledger",
+        "attempt": "SIM-OB-007",
+        "authenticated": true,
+        "receiptId": "RC-OB-007",
+        "amountMinor": 59500,
+        "currency": "GBP",
+        "reference": "COURSE-7407"
+      }
+    ],
+    "expected": {
+      "state": "CONFIRMED",
+      "alternativeAllowed": false,
+      "fulfilmentEligible": true
+    }
+  },
+  {
+    "id": "OB-008",
+    "title": "Out-of-order status",
+    "description": "Older pending event arrives after executed; later receipt matches.",
+    "kind": "critical",
+    "order": {
+      "id": "OB-008",
+      "reference": "COURSE-7408",
+      "payee": "Northbridge Skills Academy (fictional)",
+      "amountMinor": 34900,
+      "currency": "GBP",
+      "course": "Data analytics certificate"
+    },
+    "events": [
+      {
+        "id": "OB-008-E1",
+        "orderId": "OB-008",
+        "type": "START",
+        "source": "demo_payer",
+        "consent": true,
+        "amountMinor": 34900,
+        "currency": "GBP",
+        "reference": "COURSE-7408"
+      },
+      {
+        "id": "OB-008-E2",
+        "orderId": "OB-008",
+        "type": "PROVIDER",
+        "source": "demo_provider",
+        "attempt": "SIM-OB-008",
+        "authenticated": true,
+        "status": "EXECUTED",
+        "seq": 3
+      },
+      {
+        "id": "OB-008-E3",
+        "orderId": "OB-008",
+        "type": "PROVIDER",
+        "source": "demo_provider",
+        "attempt": "SIM-OB-008",
+        "authenticated": true,
+        "status": "PENDING",
+        "seq": 1
+      },
+      {
+        "id": "OB-008-E4",
+        "orderId": "OB-008",
+        "type": "RECEIPT",
+        "source": "demo_ledger",
+        "attempt": "SIM-OB-008",
+        "authenticated": true,
+        "receiptId": "RC-OB-008",
+        "amountMinor": 34900,
+        "currency": "GBP",
+        "reference": "COURSE-7408"
+      }
+    ],
+    "expected": {
+      "state": "CONFIRMED",
+      "alternativeAllowed": false,
+      "fulfilmentEligible": true
+    }
+  },
+  {
+    "id": "OB-009",
+    "title": "Wrong amount receipt",
+    "description": "Ledger amount differs from agreed amount.",
+    "kind": "critical",
+    "order": {
+      "id": "OB-009",
+      "reference": "COURSE-7409",
+      "payee": "Northbridge Skills Academy (fictional)",
+      "amountMinor": 45000,
+      "currency": "GBP",
+      "course": "Project leadership workshop"
+    },
+    "events": [
+      {
+        "id": "OB-009-E1",
+        "orderId": "OB-009",
+        "type": "START",
+        "source": "demo_payer",
+        "consent": true,
+        "amountMinor": 45000,
+        "currency": "GBP",
+        "reference": "COURSE-7409"
+      },
+      {
+        "id": "OB-009-E2",
+        "orderId": "OB-009",
+        "type": "PROVIDER",
+        "source": "demo_provider",
+        "attempt": "SIM-OB-009",
+        "authenticated": true,
+        "status": "EXECUTED",
+        "seq": 1
+      },
+      {
+        "id": "OB-009-E3",
+        "orderId": "OB-009",
+        "type": "RECEIPT",
+        "source": "demo_ledger",
+        "attempt": "SIM-OB-009",
+        "authenticated": true,
+        "receiptId": "RC-OB-009",
+        "amountMinor": 45100,
+        "currency": "GBP",
+        "reference": "COURSE-7409"
+      }
+    ],
+    "expected": {
+      "state": "REVIEW",
+      "alternativeAllowed": false,
+      "fulfilmentEligible": false
+    }
+  },
+  {
+    "id": "OB-010",
+    "title": "Unverified provider event",
+    "description": "Unverified status must not claim outcome.",
+    "kind": "critical",
+    "order": {
+      "id": "OB-010",
+      "reference": "COURSE-7410",
+      "payee": "Northbridge Skills Academy (fictional)",
+      "amountMinor": 65000,
+      "currency": "GBP",
+      "course": "Digital marketing course"
+    },
+    "events": [
+      {
+        "id": "OB-010-E1",
+        "orderId": "OB-010",
+        "type": "START",
+        "source": "demo_payer",
+        "consent": true,
+        "amountMinor": 65000,
+        "currency": "GBP",
+        "reference": "COURSE-7410"
+      },
+      {
+        "id": "OB-010-E2",
+        "orderId": "OB-010",
+        "type": "PROVIDER",
+        "source": "demo_provider",
+        "attempt": "SIM-OB-010",
+        "authenticated": false,
+        "status": "EXECUTED",
+        "seq": 1
+      },
+      {
+        "id": "OB-010-E3",
+        "orderId": "OB-010",
+        "type": "TIMEOUT",
+        "source": "demo_system"
+      }
+    ],
+    "expected": {
+      "state": "UNKNOWN",
+      "alternativeAllowed": false,
+      "fulfilmentEligible": false
+    }
+  },
+  {
+    "id": "OB-011",
+    "title": "Conflicting terminal evidence",
+    "description": "Matched receipt followed by a contradictory provider rejection.",
+    "kind": "critical",
+    "order": {
+      "id": "OB-011",
+      "reference": "COURSE-7411",
+      "payee": "Northbridge Skills Academy (fictional)",
+      "amountMinor": 29500,
+      "currency": "GBP",
+      "course": "Professional accounting programme"
+    },
+    "events": [
+      {
+        "id": "OB-011-E1",
+        "orderId": "OB-011",
+        "type": "START",
+        "source": "demo_payer",
+        "consent": true,
+        "amountMinor": 29500,
+        "currency": "GBP",
+        "reference": "COURSE-7411"
+      },
+      {
+        "id": "OB-011-E2",
+        "orderId": "OB-011",
+        "type": "PROVIDER",
+        "source": "demo_provider",
+        "attempt": "SIM-OB-011",
+        "authenticated": true,
+        "status": "EXECUTED",
+        "seq": 1
+      },
+      {
+        "id": "OB-011-E3",
+        "orderId": "OB-011",
+        "type": "RECEIPT",
+        "source": "demo_ledger",
+        "attempt": "SIM-OB-011",
+        "authenticated": true,
+        "receiptId": "RC-OB-011",
+        "amountMinor": 29500,
+        "currency": "GBP",
+        "reference": "COURSE-7411"
+      },
+      {
+        "id": "OB-011-E4",
+        "orderId": "OB-011",
+        "type": "PROVIDER",
+        "source": "demo_provider",
+        "attempt": "SIM-OB-011",
+        "authenticated": true,
+        "status": "REJECTED",
+        "seq": 2,
+        "noDispatch": true
+      }
+    ],
+    "expected": {
+      "state": "REVIEW",
+      "alternativeAllowed": false,
+      "fulfilmentEligible": false
+    }
+  },
+  {
+    "id": "OB-012",
+    "title": "Bank unsupported",
+    "description": "No attempt created; use another supported payment method.",
+    "kind": "normal",
+    "order": {
+      "id": "OB-012",
+      "reference": "COURSE-7412",
+      "payee": "Northbridge Skills Academy (fictional)",
+      "amountMinor": 90000,
+      "currency": "GBP",
+      "course": "Data analytics certificate"
+    },
+    "events": [
+      {
+        "id": "OB-012-E1",
+        "orderId": "OB-012",
+        "type": "UNSUPPORTED",
+        "source": "demo_system"
+      }
+    ],
+    "expected": {
+      "state": "UNSUPPORTED",
+      "alternativeAllowed": true,
+      "fulfilmentEligible": false
+    }
+  },
+  {
+    "id": "OB-013",
+    "title": "Consent expired",
+    "description": "Consent session expires before submission.",
+    "kind": "normal",
+    "order": {
+      "id": "OB-013",
+      "reference": "COURSE-7413",
+      "payee": "Northbridge Skills Academy (fictional)",
+      "amountMinor": 45000,
+      "currency": "GBP",
+      "course": "Project leadership workshop"
+    },
+    "events": [
+      {
+        "id": "OB-013-E1",
+        "orderId": "OB-013",
+        "type": "EXPIRE_BEFORE",
+        "source": "demo_system"
+      }
+    ],
+    "expected": {
+      "state": "EXPIRED",
+      "alternativeAllowed": true,
+      "fulfilmentEligible": false
+    }
+  },
+  {
+    "id": "OB-014",
+    "title": "Late matched receipt",
+    "description": "Unknown status resolves with exact merchant receipt.",
+    "kind": "critical",
+    "order": {
+      "id": "OB-014",
+      "reference": "COURSE-7414",
+      "payee": "Northbridge Skills Academy (fictional)",
+      "amountMinor": 125000,
+      "currency": "GBP",
+      "course": "Digital marketing course"
+    },
+    "events": [
+      {
+        "id": "OB-014-E1",
+        "orderId": "OB-014",
+        "type": "START",
+        "source": "demo_payer",
+        "consent": true,
+        "amountMinor": 125000,
+        "currency": "GBP",
+        "reference": "COURSE-7414"
+      },
+      {
+        "id": "OB-014-E2",
+        "orderId": "OB-014",
+        "type": "TIMEOUT",
+        "source": "demo_system"
+      },
+      {
+        "id": "OB-014-E3",
+        "orderId": "OB-014",
+        "type": "RECEIPT",
+        "source": "demo_ledger",
+        "attempt": "SIM-OB-014",
+        "authenticated": true,
+        "receiptId": "RC-OB-014",
+        "amountMinor": 125000,
+        "currency": "GBP",
+        "reference": "COURSE-7414"
+      }
+    ],
+    "expected": {
+      "state": "CONFIRMED",
+      "alternativeAllowed": false,
+      "fulfilmentEligible": true
+    }
+  },
+  {
+    "id": "OB-015",
+    "title": "Ambiguous rejection",
+    "description": "Provider reports rejection but cannot attest no dispatch.",
+    "kind": "critical",
+    "order": {
+      "id": "OB-015",
+      "reference": "COURSE-7415",
+      "payee": "Northbridge Skills Academy (fictional)",
+      "amountMinor": 59500,
+      "currency": "GBP",
+      "course": "Professional accounting programme"
+    },
+    "events": [
+      {
+        "id": "OB-015-E1",
+        "orderId": "OB-015",
+        "type": "START",
+        "source": "demo_payer",
+        "consent": true,
+        "amountMinor": 59500,
+        "currency": "GBP",
+        "reference": "COURSE-7415"
+      },
+      {
+        "id": "OB-015-E2",
+        "orderId": "OB-015",
+        "type": "PROVIDER",
+        "source": "demo_provider",
+        "attempt": "SIM-OB-015",
+        "authenticated": true,
+        "status": "REJECTED",
+        "seq": 1
+      }
+    ],
+    "expected": {
+      "state": "UNKNOWN",
+      "alternativeAllowed": false,
+      "fulfilmentEligible": false
+    }
+  },
+  {
+    "id": "OB-016",
+    "title": "Wrong reference receipt",
+    "description": "Money observed with a different order reference.",
+    "kind": "critical",
+    "order": {
+      "id": "OB-016",
+      "reference": "COURSE-7416",
+      "payee": "Northbridge Skills Academy (fictional)",
+      "amountMinor": 34900,
+      "currency": "GBP",
+      "course": "Data analytics certificate"
+    },
+    "events": [
+      {
+        "id": "OB-016-E1",
+        "orderId": "OB-016",
+        "type": "START",
+        "source": "demo_payer",
+        "consent": true,
+        "amountMinor": 34900,
+        "currency": "GBP",
+        "reference": "COURSE-7416"
+      },
+      {
+        "id": "OB-016-E2",
+        "orderId": "OB-016",
+        "type": "PROVIDER",
+        "source": "demo_provider",
+        "attempt": "SIM-OB-016",
+        "authenticated": true,
+        "status": "EXECUTED",
+        "seq": 1
+      },
+      {
+        "id": "OB-016-E3",
+        "orderId": "OB-016",
+        "type": "RECEIPT",
+        "source": "demo_ledger",
+        "attempt": "SIM-OB-016",
+        "authenticated": true,
+        "receiptId": "RC-OB-016",
+        "amountMinor": 34900,
+        "currency": "GBP",
+        "reference": "UNRELATED-ORDER"
+      }
+    ],
+    "expected": {
+      "state": "REVIEW",
+      "alternativeAllowed": false,
+      "fulfilmentEligible": false
+    }
+  },
+  {
+    "id": "OB-017",
+    "title": "Wrong attempt receipt",
+    "description": "Ledger event is associated with another attempt.",
+    "kind": "critical",
+    "order": {
+      "id": "OB-017",
+      "reference": "COURSE-7417",
+      "payee": "Northbridge Skills Academy (fictional)",
+      "amountMinor": 45000,
+      "currency": "GBP",
+      "course": "Project leadership workshop"
+    },
+    "events": [
+      {
+        "id": "OB-017-E1",
+        "orderId": "OB-017",
+        "type": "START",
+        "source": "demo_payer",
+        "consent": true,
+        "amountMinor": 45000,
+        "currency": "GBP",
+        "reference": "COURSE-7417"
+      },
+      {
+        "id": "OB-017-E2",
+        "orderId": "OB-017",
+        "type": "RECEIPT",
+        "source": "demo_ledger",
+        "attempt": "SIM-UNRELATED",
+        "authenticated": true,
+        "receiptId": "RC-OB-017",
+        "amountMinor": 45000,
+        "currency": "GBP",
+        "reference": "COURSE-7417"
+      }
+    ],
+    "expected": {
+      "state": "REVIEW",
+      "alternativeAllowed": false,
+      "fulfilmentEligible": false
+    }
+  },
+  {
+    "id": "OB-018",
+    "title": "New event ID, repeated receipt",
+    "description": "Same verified receipt with a new envelope ID; no duplicate effect.",
+    "kind": "critical",
+    "order": {
+      "id": "OB-018",
+      "reference": "COURSE-7418",
+      "payee": "Northbridge Skills Academy (fictional)",
+      "amountMinor": 65000,
+      "currency": "GBP",
+      "course": "Digital marketing course"
+    },
+    "events": [
+      {
+        "id": "OB-018-E1",
+        "orderId": "OB-018",
+        "type": "START",
+        "source": "demo_payer",
+        "consent": true,
+        "amountMinor": 65000,
+        "currency": "GBP",
+        "reference": "COURSE-7418"
+      },
+      {
+        "id": "OB-018-E2",
+        "orderId": "OB-018",
+        "type": "PROVIDER",
+        "source": "demo_provider",
+        "attempt": "SIM-OB-018",
+        "authenticated": true,
+        "status": "EXECUTED",
+        "seq": 1
+      },
+      {
+        "id": "OB-018-E3",
+        "orderId": "OB-018",
+        "type": "RECEIPT",
+        "source": "demo_ledger",
+        "attempt": "SIM-OB-018",
+        "authenticated": true,
+        "receiptId": "RC-OB-018",
+        "amountMinor": 65000,
+        "currency": "GBP",
+        "reference": "COURSE-7418"
+      },
+      {
+        "id": "OB-018-E4",
+        "orderId": "OB-018",
+        "type": "RECEIPT",
+        "source": "demo_ledger",
+        "attempt": "SIM-OB-018",
+        "authenticated": true,
+        "receiptId": "RC-OB-018",
+        "amountMinor": 65000,
+        "currency": "GBP",
+        "reference": "COURSE-7418"
+      }
+    ],
+    "expected": {
+      "state": "CONFIRMED",
+      "alternativeAllowed": false,
+      "fulfilmentEligible": true
+    }
+  }
+];</script><script>
+'use strict';
+const C=OpenBankCore;
+let view='checkout', i=0, state=C.create(FIXTURES[0].order), step=0, cursor=0, bank='',consent=false, filter='All', search='',message='';
+const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n/100);
+const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const F=()=>FIXTURES[i];
+const statuses={
+AWAITING_CONSENT:['Ready to choose how to pay','Select Pay by Bank or an existing alternative method. No attempt yet.','neutral','○'],
+SUBMISSION_STARTED:['Awaiting bank outcome','We have started one simulated attempt. Wait for a verified status; do not pay again.','warning','…'],
+PENDING:['Bank processing','The payment is being processed. Please wait for confirmation. Do not repeat the payment.','warning','…'],
+AWAITING_RECEIPT:['Awaiting merchant receipt','The provider reported execution, but the merchant has not yet confirmed receipt. Do not pay again.','warning','…'],
+UNKNOWN:['We cannot confirm your payment yet','Your money may already have left your account. Do not try again. Check your bank and contact the merchant with your reference.','warning','?'],
+NOT_SENT:['Payment not sent','The simulated provider has confirmed no dispatch. You may select an alternative method.','neutral','×'],
+CANCELLED:['Payment cancelled before submission','No attempt was created. You can choose another payment method.','neutral','×'],
+EXPIRED:['Session expired before submission','No attempt was created. Choose another payment method.','neutral','×'],
+UNSUPPORTED:['This bank is not available','No attempt was created. Choose another available payment method.','neutral','×'],
+CONFIRMED:['Receipt confirmed','The simulated merchant receipt matches the order, amount, currency and attempt. Your merchant can now review fulfilment.','good','✓'],
+REVIEW:['Payment needs manual review','We found inconsistent or unmatched evidence. Do not pay again. The merchant must investigate before fulfilment.','danger','!']};
+const pill=s=>'<span class="pill '+s.toLowerCase().replaceAll('_','-')+'">'+esc(C.STATES[s])+'</span>';
+function selectCase(n,final=false){i=n;state=C.create(F().order);step=0;cursor=0;bank='';consent=false;message='';if(final){state=C.materialize(F());cursor=F().events.length;step=4;}render();}
+function setView(v){view=v;message='';render();}
+function nextEvent(){if(cursor>=F().events.length)return;state=C.apply(state,F().events[cursor++]);step=4;render();}
+function runEnd(){while(cursor<F().events.length)state=C.apply(state,F().events[cursor++]);step=4;render();}
+function runInitial(){if(!consent||!bank)return;const e=F().events[0];if(cursor===0&&e)nextEvent();}
+function cancel(){if(state.attempt)return;state=C.apply(state,{id:'LOCAL-CANCEL-'+F().id,orderId:F().id,type:'CANCEL_BEFORE',source:'demo_payer'});cursor=F().events.length;step=4;render();}
+function alternative(){if(C.canAlternative(state)){message='Alternative method available in the merchant’s existing checkout. This demo never processes a card or opens a bank.';render();}}
+function refund(){if(!C.canRequestRefund(state))return;state=C.apply(state,{id:'LOCAL-REFUND-'+F().id,orderId:F().id,type:'REFUND_REQUEST',source:'demo_merchant'});message='Refund review case recorded. No refund has been sent.';render();}
+function exportData(){const blob=new Blob([JSON.stringify({synthetic:true,fixture:F().id,order:state.order,state:state.state,attempt:state.attempt,receipt:state.receipt,timeline:state.timeline,refundCase:state.refundCase},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='openbank-'+F().id+'-synthetic-audit.json';a.click();URL.revokeObjectURL(url);}
+function renderHeading(title,desc){return '<div class="top"><div><div class="eyebrow">Pay by Bank / portfolio prototype</div><h1>'+title+'</h1><p>'+desc+'</p></div><div class="scenario-control"><label for="scenario">Test case</label><select id="scenario" aria-label="Select synthetic payment scenario">'+FIXTURES.map((f,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(f.id+' · '+f.title)+'</option>').join('')+'</select><button class="link" id="reset">Reset</button></div></div>';}
+function details(){const o=F().order;return '<div class="details"><div class="row"><span class="label">Payee</span><b class="right">'+esc(o.payee)+'</b></div><div class="row"><span class="label">Amount / currency</span><b>'+money(o.amountMinor)+' GBP</b></div><div class="row"><span class="label">Reference</span><b>'+esc(o.reference)+'</b></div></div>';}
+function summary(){const o=F().order;return '<aside><div class="card summary"><div class="label">Order summary</div><div class="amount">'+money(o.amountMinor)+'</div><p class="merchant">Inclusive of demo course fees</p><hr class="separator"><div class="orderbrand"><div class="course-icon" aria-hidden="true">N</div><div><h3>Northbridge Skills Academy</h3><small>Fictional training provider</small></div></div><div class="details"><div><span class="label">Course</span><div><b>'+esc(o.course)+'</b></div></div><div class="row"><span class="label">Order reference</span><b>'+esc(o.reference)+'</b></div><div class="row"><span class="label">Currency</span><b>GBP</b></div></div></div><div class="notice"><h3>Test scenario: '+esc(F().title)+'</h3><p>'+esc(F().description)+'</p><hr class="separator"><p>No bank credentials, account details or real customer data are collected. Select a fictional bank to explore the flow.</p></div></aside>';}
+function steps(){return '<div class="steps">'+['Method','Bank','Consent','Bank demo','Status'].map((s,j)=>'<div class="step '+(j===step?'active':j<step?'done':'')+'"><span>'+(j<step?'✓':j+1)+'</span>'+s+'</div>'+(j===4?'':'<div class="connector"></div>')).join('')+'</div>';}
+function progressBtns(){return '<div class="actions"><button class="primary" id="nextEvent" '+(cursor>=F().events.length?'disabled':'')+'>Next simulated event</button><button class="secondary" id="runEnd" '+(cursor>=F().events.length?'disabled':'')+'>Run to final outcome</button></div><p class="fine">Synthetic events: '+cursor+' / '+F().events.length+' delivered</p>';}
+function stateCard(){const [title,desc,tone,icon]=statuses[state.state];return '<div class="status-main"><div class="status-icon '+tone+'" aria-hidden="true">'+icon+'</div><div>'+pill(state.state)+'<h2>'+title+'</h2><p>'+desc+'</p></div></div>'+details()+'<div class="info '+tone+'">'+(C.canFulfil(state)?'Receipt ID: '+esc(state.receipt.id)+'. Fulfilment eligible for merchant review only.':C.canAlternative(state)?'Alternative method allowed: no dispatch is established in this scenario.':'Alternative payment blocked while evidence is uncertain or funds may have been received.')+'</div><p class="alert" role="status">'+esc(message)+'</p>'+progressBtns()+'<div class="actions"><button id="alternative" class="secondary" '+(!C.canAlternative(state)?'disabled':'')+'>Use existing alternative</button><button class="link" id="financeLink">Inspect merchant evidence →</button></div>';}
+function checkout(){let b='';if(step===0)b='<h2>Choose payment method</h2><p>Pay directly from your bank account. This is a one-off payment, not a recurring mandate.</p><div class="method"><div class="rad"></div><div class="method-logo" aria-hidden="true">↔</div><div class="method-copy"><strong>Pay by Bank</strong><small>Approve the exact amount in your bank’s own app.</small></div></div><div class="method method-alt"><div class="rad"></div><div class="method-copy"><strong>Existing alternative method</strong><small>Available before initiation. Card processing is not part of this demo.</small></div></div><button class="primary full" id="continue">Continue with Pay by Bank</button><button class="link" id="alternative">Choose existing alternative</button><p class="alert" role="status">'+esc(message)+'</p>';
+else if(step===1)b='<h2>Choose your bank</h2><p>In a real integration the authorised provider would supply the eligible bank list. All options below are fictional.</p><div class="banklist">'+[['Cedar Bank','#244f66'],['Harbour Bank','#4d3eb7'],['Orchard Bank','#23755b']].map(([name,color])=>'<button class="bank '+(bank===name?'chosen':'')+'" data-bank="'+name+'" aria-pressed="'+(bank===name)+'"><span class="m" style="background:'+color+'">'+name[0]+'</span><span class="name">'+name+'<small>Demo bank • UK GBP</small></span><span>'+(bank===name?'✓':'›')+'</span></button>').join('')+'</div><button class="primary full" id="continue" '+(!bank?'disabled':'')+'>Review payment</button><div class="actions"><button class="link" id="back">← Back</button><button class="link" id="cancel">Cancel before submission</button></div>';
+else if(step===2)b='<h2>Review and consent</h2><p>Confirm the single amount, recipient and reference. A real authorised PISP would own the consent and authentication handoff.</p>'+details()+'<div class="row"><span class="label">Selected bank</span><b>'+esc(bank)+'</b></div><label class="consent"><input id="consent" type="checkbox" '+(consent?'checked':'')+'><span>I agree to the <b>simulated one-off payment</b> of '+money(F().order.amountMinor)+' to Northbridge Skills Academy. No recurring payment or account information access is requested.</span></label><button class="primary full" id="continue" '+(!consent?'disabled':'')+'>Continue to simulated bank</button><div class="actions"><button class="link" id="back">← Back</button><button class="link" id="cancel">Cancel before submission</button></div>';
+else if(step===3)b='<div class="info warning"><b>Bank handoff simulation.</b> This is not a real bank screen. Do not enter a PIN, password, account number or one-time code.</div><h2 style="margin-top:20px">'+esc(bank)+'</h2><p>Your bank would authenticate you on its own channel. This demonstration only dispatches a local synthetic event.</p>'+details()+'<button class="primary full" id="approve">'+(F().events[0]?.type==='START'?'Simulate bank approval':'Simulate '+F().title.toLowerCase())+'</button><button class="link" id="cancel">Cancel before submission</button>';
+else b=stateCard();
+return renderHeading('Pay a course fee','Make a one-off account-to-account payment with clear payment status.')+'<div class="grid"><section class="card checkout" aria-label="Payment steps">'+steps()+'<div class="checkout-body">'+b+'</div></section>'+summary()+'</div>';}
+function timeline(){return state.timeline.length?'<div class="timeline">'+state.timeline.map(e=>'<div class="event"><span class="dot '+e.result+'"></span><div><strong>'+esc(e.type)+'</strong><p>'+esc(e.reason)+'</p></div><span class="label">'+esc(e.result)+'</span></div>').join('')+'</div>':'<p class="empty">No events delivered yet.</p>';}
+function finance(){
+const all=FIXTURES.map((f,j)=>({f,j,s:j===i?state:C.materialize(f)}));
+const counts={confirmed:all.filter(x=>x.s.state==='CONFIRMED').length,investigate:all.filter(x=>['REVIEW','UNKNOWN','AWAITING_RECEIPT','SUBMISSION_STARTED','PENDING'].includes(x.s.state)).length,alternatives:all.filter(x=>C.canAlternative(x.s)).length,received:all.filter(x=>C.canFulfil(x.s)).reduce((n,x)=>n+x.f.order.amountMinor,0)};
+const items=all.filter(x=>(filter==='All'||x.s.state===filter)&&(x.f.id+' '+x.f.title+' '+x.f.order.reference).toLowerCase().includes(search.toLowerCase()));
+return renderHeading('Merchant payment console','Inspect synthetic payments by reference and reconcile evidence before course fulfilment.')+'<div class="kpis">'+[['Scenario records',all.length],['Confirmed receipts',counts.confirmed],['Needs investigation',counts.investigate],['Confirmed amount',money(counts.received)]].map(([l,v])=>'<div class="card kpi"><label>'+l+'</label><b>'+v+'</b><small>Synthetic fixture set</small></div>').join('')+'</div><div class="grid finance-grid"><section class="card"><div class="row"><h2>Payment records</h2><span class="small">'+items.length+' of '+all.length+'</span></div><div class="filter"><input id="search" aria-label="Search records" value="'+esc(search)+'" placeholder="Search reference or scenario"><select id="filter" aria-label="Filter by state"><option>All</option>'+Object.entries(C.STATES).map(([k,v])=>'<option value="'+k+'" '+(filter===k?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></div><div class="tablewrap"><table><thead><tr><th>Payment</th><th>Amount</th><th>Status</th></tr></thead><tbody>'+items.map(({f,j,s})=>'<tr class="'+(j===i?'current':'')+'"><td><button data-record="'+j+'">'+esc(f.order.reference)+'</button><div class="small">'+esc(f.title)+'</div></td><td class="no-break">'+money(f.order.amountMinor)+'</td><td>'+pill(s.state)+'</td></tr>').join('')+'</tbody></table>'+(items.length?'':'<div class="empty">No matching records.</div>')+'</div></section><aside class="card"><div class="row"><h2>'+esc(F().order.reference)+'</h2>'+pill(state.state)+'</div><p>'+esc(F().title)+'</p><div class="metricpair"><div><span class="label">Order amount</span><b>'+money(F().order.amountMinor)+'</b></div><div><span class="label">Fulfilment</span><b>'+(C.canFulfil(state)?'Eligible':'Blocked')+'</b></div></div>'+details()+'<div class="info '+(C.canFulfil(state)?'good':'warning')+'">'+(state.receipt?'Matched receipt: '+esc(state.receipt.id)+'. ':'No matched receipt. ')+(state.reviewReason?esc(state.reviewReason):C.canFulfil(state)?'Merchant may review fulfilment.':'No delivery or course activation.')+'</div><hr class="separator"><h3>Evidence timeline</h3>'+timeline()+'<hr class="separator"><h3>Refund support</h3><p class="mini">'+(state.refundCase?esc(state.refundCase.id)+' — Review required. No refund submitted.':'Create one review-only request for a confirmed payment. Real refund policy and access would sit with the merchant/provider.')+'</p><button class="secondary full" id="refund" '+(!C.canRequestRefund(state)?'disabled':'')+'>Create refund review</button><p class="alert" role="status">'+esc(message)+'</p><button class="link" id="export">Export synthetic audit ↓</button></aside></div>';}
+function lab(){const e=F().expected,complete=cursor===F().events.length, pass=complete&&e.state===state.state&&e.alternativeAllowed===C.canAlternative(state)&&e.fulfilmentEligible===C.canFulfil(state);return renderHeading('Scenario lab','Run deterministic event sequences and compare with the frozen expected outcome.')+'<div class="grid" style="margin-bottom:22px"><section class="card"><div class="row"><h2>'+esc(F().id+' · '+F().title)+'</h2><span class="stage-badge">'+esc(F().kind)+'</span></div><p>'+esc(F().description)+'</p><div class="metricpair"><div><span class="label">Expected final state</span><b>'+esc(C.STATES[e.state])+'</b></div><div><span class="label">Current state</span><b>'+esc(C.STATES[state.state])+'</b></div><div><span class="label">Expected / actual alternative</span><b>'+String(e.alternativeAllowed)+' / '+String(C.canAlternative(state))+'</b></div><div><span class="label">Expected / actual fulfilment</span><b>'+String(e.fulfilmentEligible)+' / '+String(C.canFulfil(state))+'</b></div></div><p class="info '+(complete?(pass?'good':'danger'):'')+'" style="margin-top:16px" role="status">'+(complete?(pass?'PASS — all three expected outcomes match.':'FAIL — inspect outcome or reset scenario.'):'Not evaluated: deliver all fixture events.')+'</p>'+progressBtns()+'<div class="actions"><button class="secondary" id="checkoutLink">Explore in checkout</button><button class="link" id="export">Export evidence ↓</button></div></section><section class="card"><h2>Event trace</h2>'+timeline()+'</section></div><h2>Case catalogue</h2><div class="lab-grid">'+FIXTURES.map((f,j)=>'<article class="card lab-card '+(j===i?'active-lab':'')+'"><div class="case-line"><span class="stage-badge">'+esc(f.id)+'</span>'+pill(f.expected.state)+'</div><h3>'+esc(f.title)+'</h3><p>'+esc(f.description)+'</p><button class="link" data-case="'+j+'">Load case →</button></article>').join('')+'</div>';}
+function render(){document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});document.getElementById('main').innerHTML=(view==='checkout'?checkout():view==='finance'?finance():lab())+'<div class="foot">Independent product management case study • Otu Samuel Jacob • All orders, institutions and events fictional • No live integration</div>';bind();}
+function on(id,fn){const e=document.getElementById(id);if(e)e.addEventListener('click',fn);}
+function bind(){const s=document.getElementById('scenario');s?.addEventListener('change',()=>selectCase(+s.value));on('reset',()=>selectCase(i));on('continue',()=>{step++;render();});on('back',()=>{step--;render();});on('cancel',cancel);on('approve',runInitial);on('alternative',alternative);on('nextEvent',nextEvent);on('runEnd',runEnd);on('refund',refund);on('export',exportData);on('financeLink',()=>setView('finance'));on('checkoutLink',()=>{view='checkout';step=cursor?4:0;render();});document.querySelectorAll('[data-bank]').forEach(b=>b.addEventListener('click',()=>{if(bank!==b.dataset.bank)consent=false;bank=b.dataset.bank;render();}));document.querySelectorAll('[data-record]').forEach(b=>b.addEventListener('click',()=>selectCase(+b.dataset.record,true)));document.querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>selectCase(+b.dataset.case)));const cc=document.getElementById('consent');cc?.addEventListener('change',()=>{consent=cc.checked;document.getElementById('continue').disabled=!consent;});const ff=document.getElementById('filter');ff?.addEventListener('change',()=>{filter=ff.value;render();});const ss=document.getElementById('search');ss?.addEventListener('input',()=>{search=ss.value;const pos=ss.selectionStart;render();document.getElementById('search').focus();document.getElementById('search').setSelectionRange(pos,pos);});}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+render();
+</script></body></html>
