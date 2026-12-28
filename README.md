@@ -4,7 +4,7 @@
 
 From banking products to AI that explains itself.
 
-I have 6 years of experience in mobile banking, POS acquiring and internet banking, and an MSc in Data Science & Big Data Analytics (Distinction) from Wrexham University. I am based in Liverpool, UK.
+I have 7 years of experience in financial services, across data analysis, mobile banking, POS acquiring and internet banking, and an MSc in Data Science & Big Data Analytics (Distinction) from Wrexham University. I am based in Liverpool, UK.
 
 ## What's in the portfolio
 
@@ -14,7 +14,7 @@ The site tells the story in chapters:
 |---|---|
 | Case studies | Assay (flagship), RailSense, OpenBank Connect — independent product work |
 | About | Who I am and how I work |
-| Experience | Product roles at TAJBank, Ecobank Nigeria and FSDH Merchant Bank |
+| Experience | Product roles at TAJBank, Ecobank Nigeria and FSDH Merchant Bank; data analysis at FirstBank |
 | Research | My MSc dissertation, with an example of an explained fraud alert |
 | Projects | Banking products, machine learning projects and MSc coursework |
 | Skills | Product, delivery, data and AI skills |
