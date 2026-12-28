@@ -60,3 +60,16 @@ Then open `portfolio.html` in your browser.
 
 - Email: otujacob4@gmail.com
 - LinkedIn: [linkedin.com/in/otu-jacob](https://www.linkedin.com/in/otu-jacob)
+
+## Stage 7 — comparative product evaluation (28 December 2026)
+Assay remains the flagship. This update adds 19,200 generated cases across three separate studies (not a pooled performance measure). 
+| Product | Paired cases | Candidate agreement | Weak reference | Critical safety decision |
+|---|---:|---:|---:|---|
+| [Assay](assay.html#stage7) | 9,600 | 78.02% | 27.39% risk-only | 25 wrong closes vs 3 stricter comparator; hold |
+| [RailSense](payments.html#stage7) | 4,800 | 90.00% | 38.33% arrival-last | 480 wrong closes vs 320 checklist; hold |
+| [OpenBank Connect](openbank.html#stage7) | 4,800 | 92.50% | 31.67% shortcut | 360 critical wrong permissions; hold |
+
+[Assay report](evidence/assay/Assay_Stage7B_Comparative_Evaluation_Report.pdf) · [Assay dashboard](evidence/assay/Assay_Stage7B_Results_Dashboard.html) · [Assay evidence package](evidence/assay/Assay_Stage7B_Comparative_Validation_Package.zip)
+[Payments report](evidence/stage7/Payments_Stage7_Comparative_Validation_Report.pdf) · [Payments dashboard](evidence/stage7/Payments_Stage7_Results_Dashboard.html) · [Payments evidence package](evidence/stage7/Payments_Stage7_Synthetic_Validation_Package.zip)
+
+The payments study executes the existing offline engines. Assay compares a hypothetical policy analogue; not a runtime test. All comparators and intended outcomes are constructed; no participants, live execution, production safety, achieved conversion or realised operational cost/time savings. Each product failed the full zero-critical-error gate. Previous evidence and visuals retained.
