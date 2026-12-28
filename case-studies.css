@@ -17,3 +17,6 @@ body{font-size:17px;line-height:1.6}
 .btn,.case-hero [class*=tag],.header .btn{border-radius:4px}
 .case-block,.boundary,.decision,.key-grid>*,.flow>*{border-radius:0!important;box-shadow:none!important}
 .case-block{border:0!important;border-top:1px solid var(--line)!important;padding-left:0;padding-right:0;background:none}
+
+/* Stage 7 validation — preserve the plain case-study theme */
+.stage7 .stage7-hold{background:#fff7e5;border-color:#e3c68b;color:#754b13}.stage7 .stage7-hold p{color:#614823}.stage7 .data-table th{background:#f6f6f4;color:#222}.stage7 .artifact-list{margin-top:20px}
