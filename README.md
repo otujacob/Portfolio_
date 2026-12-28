@@ -12,7 +12,7 @@ The site tells the story in chapters:
 
 | Section | What you'll find |
 |---|---|
-| Case studies | Assay (flagship), RailSense, OpenBank Connect — independent product work |
+| Case studies | Assay (flagship), RailSense, OpenBank Connect – independent product work |
 | About | Who I am and how I work |
 | Experience | Product roles at TAJBank, Ecobank Nigeria and FSDH Merchant Bank; data analysis at FirstBank |
 | Research | My MSc dissertation, with an example of an explained fraud alert |
@@ -31,7 +31,7 @@ A fraud detection framework that explains each decision with SHAP and learns fro
 
 | Project | Case study | Evidence |
 |---|---|---|
-| **Assay — flagship AI product** | [Explainable fraud investigation & model governance](assay.html) | [Case study PDF](evidence/assay/Assay_AI_Product_Management_Case_Study.pdf) · [GitHub](https://github.com/otujacob/Assay) · [Supporting package](evidence/assay/Assay_AI_Product_Case_Study_Package.zip) |
+| **Assay – flagship AI product** | [Explainable fraud investigation & model governance](assay.html) | [Case study PDF](evidence/assay/Assay_AI_Product_Management_Case_Study.pdf) · [GitHub](https://github.com/otujacob/Assay) · [Supporting package](evidence/assay/Assay_AI_Product_Case_Study_Package.zip) |
 | **RailSense** | [Intelligent payment orchestration](payments.html) | [Prototype](evidence/railsense/RailSense_Stage4_Prototype.html) · [Validation report](evidence/railsense/RailSense_Stage5_Product_Validation_Report.pdf) |
 | **OpenBank Connect** | [Pay by Bank & receipt confirmation](openbank.html) | [Prototype](evidence/openbank/OpenBank_Connect_Prototype.html) · [Case study PDF](evidence/openbank/OpenBank_Connect_Portfolio_Case_Study.pdf) |
 
@@ -61,7 +61,7 @@ Then open `portfolio.html` in your browser.
 - Email: otujacob4@gmail.com
 - LinkedIn: [linkedin.com/in/otu-jacob](https://www.linkedin.com/in/otu-jacob)
 
-## Stage 7 — comparative product evaluation (28 December 2026)
+## Stage 7 – comparative product evaluation (28 December 2026)
 Assay remains the flagship. This update adds 19,200 generated cases across three separate studies (not a pooled performance measure). 
 | Product | Paired cases | Candidate agreement | Weak reference | Critical safety decision |
 |---|---:|---:|---:|---|
